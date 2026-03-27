@@ -1,0 +1,5 @@
+[test]
+root = "./src"
+env = ".env.test"
+timeout = 30000
+coverageSkipTestFiles = true
