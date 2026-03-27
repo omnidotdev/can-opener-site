@@ -21,11 +21,6 @@ const knipConfig: KnipConfig = {
   ignoreDependencies: [
     "@changesets/changelog-github",
     "@changesets/cli",
-    "@happy-dom/global-registrator",
-    "@testing-library/jest-dom",
-    "@testing-library/dom",
-    "@testing-library/react",
-    "happy-dom",
   ],
   tags: ["-knipignore"],
 };

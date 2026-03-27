@@ -5,8 +5,8 @@ Product website for [Can-Opener](https://can-opener.omni.dev), built with [TanSt
 ## Features
 
 - **Modern React Stack**: Built with TanStack Start and TypeScript
-- **UI/UX**: [Ark UI](https://ark-ui.com) and [shadcn/ui](https://ui.shadcn.com) patterns with [Tailwind CSS](https://tailwindcss.com) v4
-- **Testing**: Unit tests with [Bun test runner](https://bun.sh/docs/cli/test), E2E tests with [Playwright](https://playwright.dev)
+- **UI/UX**: [shadcn/ui](https://ui.shadcn.com) patterns with [Tailwind CSS](https://tailwindcss.com) v4
+- **Testing**: Unit tests with [Bun test runner](https://bun.sh/docs/cli/test)
 - **Developer Experience**: [Biome](https://biomejs.dev) for linting/formatting, [Knip](https://knip.dev) for unused dependency detection, [Husky](https://typicode.github.io/husky) git hooks, [Tilt](https://tilt.dev) for local dev
 
 ## Local Development
@@ -38,7 +38,7 @@ The Dockerfile uses a multi-stage build:
 
 1. **deps**: Install dependencies with `bun install --frozen-lockfile`
 2. **builder**: Build the application with `bun run build`
-3. **runner**: Production image with only `.output` and `node_modules`
+3. **runner**: Production image with only `.output`
 
 ## Testing
 
@@ -52,19 +52,6 @@ bun test:watch
 
 # or test with coverage reporting
 bun test:coverage
-```
-
-### E2E Tests
-
-```sh
-# first, ensure Playwright browsers are installed
-bunx playwright install
-
-# run E2E tests
-bun test:e2e
-
-# or run with UI
-bun test:e2e:ui
 ```
 
 ## License
