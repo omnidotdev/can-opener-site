@@ -21,6 +21,19 @@ const RootRoute = createRootRoute({
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "stylesheet", href: appCss },
+      { rel: "canonical", href: "https://can-opener.omni.dev" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Can-Opener",
+          url: "https://can-opener.omni.dev",
+          description: "Pop the lid on closed source",
+        }),
+      },
     ],
   }),
   component: RootComponent,
@@ -48,6 +61,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           </a>
           <a href="https://omni.dev/legal/terms" className="hover:text-foreground">
             Terms
+          </a>
+          <a href="https://omni.dev/legal/cookies" className="hover:text-foreground">
+            Cookies
           </a>
         </footer>
         <Scripts />
