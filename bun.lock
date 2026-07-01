@@ -5,13 +5,13 @@
     "": {
       "name": "@omnidotdev/can-opener-site",
       "dependencies": {
+        "@omnidotdev/thornberry": "github:omnidotdev/thornberry#eb634c7",
         "@tailwindcss/vite": "^4.1.18",
         "@tanstack/nitro-v2-vite-plugin": "^1.154.7",
         "@tanstack/react-router": "^1.157.6",
         "@tanstack/react-start": "^1.157.6",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
-        "@omnidotdev/thornberry": "github:omnidotdev/thornberry#eb634c7",
         "lucide-react": "^0.563.0",
         "react": "^19.2.3",
         "react-dom": "^19.2.3",
@@ -32,7 +32,7 @@
         "@vitejs/plugin-react": "^5.1.2",
         "husky": "^9.1.7",
         "knip": "^5.82.1",
-        "typescript": "^5.9.3",
+        "typescript": "^6.0.0",
         "vite": "^7.3.1",
         "vite-imagetools": "^9.0.2",
         "vite-plugin-mkcert": "^1.17.9",
@@ -1590,7 +1590,7 @@
 
     "type-fest": ["type-fest@5.7.0", "", { "dependencies": { "tagged-tag": "^1.0.0" } }, "sha512-1URUxUqfHFM1c+zfSPsa3gnkO7Aq21qyH75SIduNYz4SzY964rn1X2vCMQaHSHhktiw+0kPa2iyb6PUpXqB6Vg=="],
 
-    "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+    "typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
     "ufo": ["ufo@1.6.4", "", {}, "sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA=="],
 
