@@ -42,6 +42,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body className="min-h-screen bg-background font-sans antialiased">
         {children}
+        <footer className="flex items-center justify-center gap-x-6 py-8 text-sm text-muted-foreground">
+          <a href="https://omni.dev/legal/privacy" className="hover:text-foreground">
+            Privacy
+          </a>
+          <a href="https://omni.dev/legal/terms" className="hover:text-foreground">
+            Terms
+          </a>
+        </footer>
         <Scripts />
       </body>
     </html>
