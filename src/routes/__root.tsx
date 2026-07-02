@@ -2,17 +2,17 @@ import { Outlet, createRootRoute } from "@tanstack/react-router";
 import { Meta, Scripts } from "@tanstack/react-start";
 
 import appCss from "@/lib/styles/globals.css?url";
+import createMetaTags from "@/lib/util/createMetaTags";
 
 const RootRoute = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Can-Opener" },
-      {
-        name: "description",
-        content: "Pop the lid on closed source",
-      },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      ...createMetaTags(),
     ],
     links: [
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
