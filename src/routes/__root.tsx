@@ -1,5 +1,9 @@
-import { Outlet, createRootRoute } from "@tanstack/react-router";
-import { Meta, Scripts } from "@tanstack/react-start";
+import {
+  HeadContent,
+  Outlet,
+  Scripts,
+  createRootRoute,
+} from "@tanstack/react-router";
 
 import appCss from "@/lib/styles/globals.css?url";
 import createMetaTags from "@/lib/util/createMetaTags";
@@ -15,11 +19,25 @@ const RootRoute = createRootRoute({
       ...createMetaTags(),
     ],
     links: [
-      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
-      { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "32x32",
+        href: "/favicon-32x32.png",
+      },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "16x16",
+        href: "/favicon-16x16.png",
+      },
       // .ico fallback for surfaces that don't read SVG favicons (link previews, iMessage)
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      {
+        rel: "apple-touch-icon",
+        sizes: "180x180",
+        href: "/apple-touch-icon.png",
+      },
       { rel: "stylesheet", href: appCss },
       { rel: "canonical", href: "https://can-opener.omni.dev" },
     ],
@@ -51,18 +69,27 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <Meta />
+        <HeadContent />
       </head>
       <body className="min-h-screen bg-background font-sans antialiased">
         {children}
-        <footer className="flex items-center justify-center gap-x-6 py-8 text-sm text-muted-foreground">
-          <a href="https://omni.dev/legal/privacy" className="hover:text-foreground">
+        <footer className="flex items-center justify-center gap-x-6 py-8 text-muted-foreground text-sm">
+          <a
+            href="https://omni.dev/legal/privacy"
+            className="hover:text-foreground"
+          >
             Privacy
           </a>
-          <a href="https://omni.dev/legal/terms" className="hover:text-foreground">
+          <a
+            href="https://omni.dev/legal/terms"
+            className="hover:text-foreground"
+          >
             Terms
           </a>
-          <a href="https://omni.dev/legal/cookies" className="hover:text-foreground">
+          <a
+            href="https://omni.dev/legal/cookies"
+            className="hover:text-foreground"
+          >
             Cookies
           </a>
         </footer>

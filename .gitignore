@@ -26,3 +26,6 @@ playwright-report
 playwright/.cache
 src/generated/test-artifacts
 src/generated/test-report
+
+# TanStack Router (generated at dev/build time)
+src/routeTree.gen.ts
