@@ -32,7 +32,7 @@
     "knip": "^5.82.1",
     "typescript": "^5.9.3",
     "vite": "^7.3.1",
-    "vite-imagetools": "^9.0.2",
+    "vite-imagetools": "^10.0.0",
     "vite-plugin-mkcert": "^1.17.9"
   },
   "dependencies": {
