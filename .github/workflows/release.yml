@@ -19,7 +19,7 @@ permissions:
 jobs:
   release:
     name: Handle release 🦋
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository && !github.event.repository.private && 'ubuntu-latest' || 'omni-private' }}
     steps:
       - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2

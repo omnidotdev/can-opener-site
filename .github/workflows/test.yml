@@ -10,7 +10,7 @@ jobs:
   unit:
     name: Unit Tests 🃏
     timeout-minutes: 5
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository && !github.event.repository.private && 'ubuntu-latest' || 'omni-private' }}
     steps:
       - uses: actions/checkout@v4
 
