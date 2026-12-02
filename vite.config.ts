@@ -37,7 +37,10 @@ const config = defineConfig(({ command }) => ({
     viteTsConfigPaths({
       projects: ["./tsconfig.json"],
     }),
-    imagetools(),
+    imagetools({
+      // share images ship byte-for-byte, so imagetools must not re-encode them
+      exclude: ["public/**/*", "src/assets/og/**/*"],
+    }),
     tailwindcss(),
     tanstackStart(),
     viteReact(),
