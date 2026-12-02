@@ -1,8 +1,18 @@
+import ogImage from "@/assets/og/og.png?url";
+
 // App identity constants (this app has no central config, values mirror the ones in __root.tsx)
 const APP_NAME = "Can-Opener";
 const APP_DESCRIPTION = "Pop the lid on closed source";
 const PRODUCTION_URL = "https://can-opener.omni.dev";
 const TWITTER_HANDLE = "@omnidotdev";
+
+/**
+ * Default share image, imported so Vite fingerprints its URL
+ * (`/assets/og-<hash>.png`). Link previews cache an image by URL for days, so
+ * a changed image must get a new URL, and the hash does that automatically.
+ * The unversioned `public/og.png` copy keeps serving links already shared
+ */
+const DEFAULT_OG_IMAGE = new URL(ogImage, PRODUCTION_URL).toString();
 
 interface Params {
   /** Page-specific title. Suffixed with the app name. */
@@ -31,7 +41,7 @@ const createMetaTags = ({
   const title = _title ? `${_title} | ${APP_NAME}` : APP_NAME,
     description = _description ?? APP_DESCRIPTION,
     url = _url ?? PRODUCTION_URL,
-    ogImage = image ?? `${PRODUCTION_URL}/og.png`;
+    ogImage = image ?? DEFAULT_OG_IMAGE;
 
   return [
     { title },
