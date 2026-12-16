@@ -1,3 +1,4 @@
+import { jsonLdScript } from "@omnidotdev/providers/seo";
 import {
   HeadContent,
   Outlet,
@@ -42,16 +43,13 @@ const RootRoute = createRootRoute({
       { rel: "canonical", href: "https://can-opener.omni.dev" },
     ],
     scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "Can-Opener",
-          url: "https://can-opener.omni.dev",
-          description: "Pop the lid on closed source",
-        }),
-      },
+      jsonLdScript({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Can-Opener",
+        url: "https://can-opener.omni.dev",
+        description: "Pop the lid on closed source",
+      }),
     ],
   }),
   component: RootComponent,
