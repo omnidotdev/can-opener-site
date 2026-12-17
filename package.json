@@ -37,8 +37,12 @@
     "vite-plugin-mkcert": "^1.17.9"
   },
   "dependencies": {
+    "@ark-ui/react": "^5.30.0",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/martian-mono": "^5.3.1",
+    "@icons-pack/react-simple-icons": "^13.16.0",
     "@omnidotdev/providers": "github:omnidotdev/providers#v0.32.0",
-    "@omnidotdev/thornberry": "github:omnidotdev/thornberry#6f878df",
+    "@omnidotdev/thornberry": "github:omnidotdev/thornberry#372ebb2",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/nitro-v2-vite-plugin": "^1.154.7",
     "@tanstack/react-router": "1.170.42",
