@@ -6,14 +6,22 @@ import {
   createRootRoute,
 } from "@tanstack/react-router";
 
+import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
+import app from "@/lib/config/app.config";
 import appCss from "@/lib/styles/globals.css?url";
 import createMetaTags from "@/lib/util/createMetaTags";
+import ThemeProvider from "@/providers/ThemeProvider";
+import { getThemeServerFn } from "@/server/functions/theme";
+
+import type { PropsWithChildren } from "react";
 
 const RootRoute = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: app.themeColor },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { name: "mobile-web-app-capable", content: "yes" },
@@ -40,18 +48,19 @@ const RootRoute = createRootRoute({
         href: "/apple-touch-icon.png",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "canonical", href: "https://can-opener.omni.dev" },
+      { rel: "canonical", href: app.url },
     ],
     scripts: [
       jsonLdScript({
         "@context": "https://schema.org",
         "@type": "WebSite",
-        name: "Can-Opener",
-        url: "https://can-opener.omni.dev",
-        description: "Pop the lid on closed source",
+        name: app.name,
+        url: app.url,
+        description: app.tagline,
       }),
     ],
   }),
+  loader: () => getThemeServerFn(),
   component: RootComponent,
 });
 
@@ -63,34 +72,20 @@ function RootComponent() {
   );
 }
 
-function RootDocument({ children }: { children: React.ReactNode }) {
+function RootDocument({ children }: PropsWithChildren) {
+  const theme = RootRoute.useLoaderData();
+
   return (
-    <html lang="en">
+    <html suppressHydrationWarning lang="en" className={theme}>
       <head>
         <HeadContent />
       </head>
-      <body className="min-h-screen bg-background font-sans antialiased">
-        {children}
-        <footer className="flex items-center justify-center gap-x-6 py-8 text-muted-foreground text-sm">
-          <a
-            href="https://omni.dev/legal/privacy"
-            className="hover:text-foreground"
-          >
-            Privacy
-          </a>
-          <a
-            href="https://omni.dev/legal/terms"
-            className="hover:text-foreground"
-          >
-            Terms
-          </a>
-          <a
-            href="https://omni.dev/legal/cookies"
-            className="hover:text-foreground"
-          >
-            Cookies
-          </a>
-        </footer>
+      <body className="flex min-h-screen flex-col antialiased">
+        <ThemeProvider theme={theme}>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </ThemeProvider>
         <Scripts />
       </body>
     </html>

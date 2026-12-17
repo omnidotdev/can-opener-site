@@ -1,9 +1,74 @@
 @import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/martian-mono/wdth.css";
 @import "@omnidotdev/thornberry/base.css";
 @import "tw-animate-css";
 @source "../../../node_modules/@omnidotdev/thornberry/build";
 
 @custom-variant dark (&:is(.dark *));
+
+/*
+ * Can-Opener brand: tinplate and lid light.
+ *
+ * The neutrals are tinplate, a cool steel grey. The primary is the light that
+ * falls into a can when the lid lifts: a bright chartreuse on the dark tin,
+ * deepened in light mode so it carries text at AA. The motif is the rim: the
+ * mark, the readiness gauge, and the hero rings are all the can seen from
+ * above, and the readiness score is drawn as the cut traveling around the rim
+ */
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "Martian Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Tinplate neutrals */
+  --color-tin-50: oklch(0.985 0.002 250);
+  --color-tin-100: oklch(0.965 0.004 250);
+  --color-tin-200: oklch(0.92 0.007 250);
+  --color-tin-300: oklch(0.87 0.01 250);
+  --color-tin-400: oklch(0.71 0.014 250);
+  --color-tin-500: oklch(0.555 0.016 250);
+  --color-tin-600: oklch(0.445 0.016 250);
+  --color-tin-700: oklch(0.37 0.014 250);
+  --color-tin-800: oklch(0.275 0.012 250);
+  --color-tin-900: oklch(0.21 0.01 250);
+  --color-tin-950: oklch(0.16 0.008 250);
+  --color-tin-1000: oklch(0.125 0.006 250);
+
+  /* Lid light */
+  --color-lid-50: oklch(0.985 0.035 122);
+  --color-lid-100: oklch(0.965 0.075 122);
+  --color-lid-200: oklch(0.935 0.13 123);
+  --color-lid-300: oklch(0.905 0.18 124);
+  --color-lid-400: oklch(0.87 0.205 125);
+  --color-lid-500: oklch(0.78 0.195 127);
+  --color-lid-600: oklch(0.66 0.17 129);
+  --color-lid-700: oklch(0.52 0.14 131);
+  --color-lid-800: oklch(0.44 0.115 132);
+  --color-lid-900: oklch(0.36 0.09 133);
+  --color-lid-950: oklch(0.27 0.065 134);
+
+  /* Terminal ink: the terminal is always dark, in both themes */
+  --color-term-red: oklch(0.72 0.17 25);
+  --color-term-amber: oklch(0.83 0.14 78);
+
+  --animate-term-in: term-in 0.2s cubic-bezier(0.4, 0, 0.2, 1) var(--delay, 0s)
+    both;
+  --animate-caret: caret 1.1s steps(1) infinite;
+
+  @keyframes term-in {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+  }
+
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+}
 
 @theme inline {
   --color-background: var(--background);
@@ -21,6 +86,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-warn: var(--warn);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -28,58 +94,131 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: var(--font-sans);
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --radius: 0.625rem;
+  --background: var(--color-tin-50);
+  --foreground: var(--color-tin-900);
+  --card: var(--color-white);
+  --card-foreground: var(--color-tin-900);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-tin-900);
+  --primary: var(--color-lid-700);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-tin-100);
+  --secondary-foreground: var(--color-tin-900);
+  --muted: var(--color-tin-100);
+  --muted-foreground: var(--color-tin-600);
+  --accent: var(--color-tin-100);
+  --accent-foreground: var(--color-tin-900);
+  --destructive: oklch(0.55 0.22 27);
+  --warn: oklch(0.53 0.12 62);
+  --border: var(--color-tin-200);
+  --input: var(--color-tin-300);
+  --ring: var(--color-lid-600);
+  --radius: 0.75rem;
+  /* The light pooled behind the hero and section edges */
+  --lid-glow: color-mix(in oklch, var(--color-lid-400) 30%, transparent);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.556 0 0);
+  --background: var(--color-tin-1000);
+  --foreground: var(--color-tin-100);
+  --card: var(--color-tin-950);
+  --card-foreground: var(--color-tin-100);
+  --popover: var(--color-tin-950);
+  --popover-foreground: var(--color-tin-100);
+  --primary: var(--color-lid-400);
+  --primary-foreground: var(--color-tin-1000);
+  --secondary: var(--color-tin-900);
+  --secondary-foreground: var(--color-tin-100);
+  --muted: var(--color-tin-900);
+  --muted-foreground: var(--color-tin-400);
+  --accent: var(--color-tin-900);
+  --accent-foreground: var(--color-tin-100);
+  --destructive: oklch(0.7 0.19 23);
+  --warn: oklch(0.82 0.14 78);
+  --border: var(--color-tin-800);
+  --input: var(--color-tin-700);
+  --ring: var(--color-lid-400);
+  --lid-glow: color-mix(in oklch, var(--color-lid-400) 16%, transparent);
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply overflow-x-clip scroll-smooth;
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply overflow-x-clip bg-background font-sans text-foreground;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-balance font-stretch-semi-expanded;
+  }
+}
+
+@layer components {
+  /* Light spilling out of the opened can, pooled behind a section */
+  .lid-light {
+    background-image: radial-gradient(
+      ellipse 60% 55% at 50% 40%,
+      var(--lid-glow),
+      transparent 70%
+    );
+  }
+
+  /* The mark's lid lifts a little further on hover, widening the light */
+  .can-mark .can-lid {
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .can-mark:hover .can-lid,
+  a:hover .can-mark .can-lid {
+    transform: translate(1px, -1px);
+  }
+
+  /* The readiness cut: the arc travels around the rim to the score */
+  .rim-cut {
+    transition: stroke-dasharray 1.6s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* Typed commands in the terminal: revealed one character cell at a time */
+  .term-type {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    white-space: pre;
+    animation: term-type var(--type-duration, 0.8s) steps(var(--chars, 20)) both;
+    animation-delay: var(--delay, 0s);
+  }
+
+  @keyframes term-type {
+    from {
+      width: 0;
+    }
+    to {
+      width: calc(var(--chars, 20) * 1ch);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .term-type,
+    .rim-cut,
+    .can-mark .can-lid {
+      animation: none;
+      transition: none;
+    }
+
+    .can-mark:hover .can-lid,
+    a:hover .can-mark .can-lid {
+      transform: none;
+    }
   }
 }

@@ -1,37 +1,40 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const IndexRoute = createFileRoute("/")({
+import Config from "@/components/landing/Config";
+import Cta from "@/components/landing/Cta";
+import Hero from "@/components/landing/Hero";
+import Install from "@/components/landing/Install";
+import Pipeline from "@/components/landing/Pipeline";
+import Readiness from "@/components/landing/Readiness";
+import Safety from "@/components/landing/Safety";
+import app from "@/lib/config/app.config";
+import createMetaTags from "@/lib/util/createMetaTags";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: createMetaTags({
+      title: app.tagline,
+      description: app.description,
+      keywords:
+        "open source, foss, cli, rust, secret scanning, git history, spdx, license headers, community files, readiness score, can-opener",
+    }),
+  }),
   component: Home,
 });
 
+/**
+ * Home page.
+ */
 function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center">
-      <div className="mx-auto max-w-2xl px-4 text-center">
-        <h1 className="font-bold text-4xl tracking-tight sm:text-6xl">
-          Can-Opener
-        </h1>
-        <p className="mt-6 text-lg text-muted-foreground leading-8">
-          Pop the lid on closed source. A CLI that converts closed-source
-          projects into FOSS-ready repositories in a single command.
-        </p>
-        <div className="mt-10 flex items-center justify-center gap-x-6">
-          <a
-            href="https://docs.omni.dev/armory/can-opener"
-            className="rounded-md bg-primary px-3.5 py-2.5 font-semibold text-primary-foreground text-sm shadow-sm hover:bg-primary/90"
-          >
-            Get started
-          </a>
-          <a
-            href="https://github.com/omnidotdev/can-opener"
-            className="font-semibold text-sm leading-6"
-          >
-            View on GitHub &rarr;
-          </a>
-        </div>
-      </div>
-    </main>
+    <>
+      <Hero />
+      <Pipeline />
+      <Readiness />
+      <Safety />
+      <Config />
+      <Install />
+      <Cta />
+    </>
   );
 }
-
-export const Route = IndexRoute;
