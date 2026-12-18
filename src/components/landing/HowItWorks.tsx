@@ -41,7 +41,7 @@ const HowItWorks = () => (
     <div className="mx-auto max-w-6xl px-4 md:px-6">
       <SectionHeading title="Six stages, one command">
         <code className="font-mono font-stretch-semi-condensed text-base text-foreground">
-          can-opener rebuild
+          can open
         </code>{" "}
         runs them in order. Each stage writes to its own folder, so a run can
         pick up where it stopped.
