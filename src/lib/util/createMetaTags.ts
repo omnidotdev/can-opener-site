@@ -2,7 +2,7 @@ import ogImage from "@/assets/og/og.png?url";
 
 // App identity constants (this app has no central config, values mirror the ones in __root.tsx)
 const APP_NAME = "Can-Opener";
-const APP_DESCRIPTION = "Pop the lid on closed source";
+const APP_DESCRIPTION = "Rebuild the tools you use as software you own";
 const PRODUCTION_URL = "https://can-opener.omni.dev";
 const TWITTER_HANDLE = "@omnidotdev";
 

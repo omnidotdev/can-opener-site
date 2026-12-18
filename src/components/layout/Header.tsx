@@ -9,10 +9,10 @@ import ThemeToggle from "@/components/layout/ThemeToggle";
 import app from "@/lib/config/app.config";
 
 const navLinks = [
-  { label: "How it works", href: "/#pipeline" },
-  { label: "Readiness", href: "/#readiness" },
-  { label: "Config", href: "/#config" },
-  { label: "Install", href: "/#install" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "The wall", href: "/#the-wall" },
+  { label: "Output", href: "/#output" },
+  { label: "Responsible use", href: "/#responsible-use" },
 ];
 
 const linkClass =
@@ -30,7 +30,7 @@ const Header = () => {
         <div className="flex items-center gap-6">
           <Link to="/" aria-label={`${app.name} home`}>
             <LogoLockup
-              logo={<CanMark className="size-7 text-foreground" />}
+              logo={<CanMark small className="size-7 text-primary" />}
               name={app.name}
             />
           </Link>
@@ -41,22 +41,26 @@ const Header = () => {
                 {link.label}
               </a>
             ))}
-            <a href={app.docsUrl} className={linkClass}>
-              Docs
-            </a>
+            {app.launched && (
+              <a href={app.docsUrl} className={linkClass}>
+                Docs
+              </a>
+            )}
           </nav>
         </div>
 
         <div className="flex items-center gap-1">
-          <a
-            href={app.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Can-Opener on GitHub"
-            className="hidden rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground md:inline-flex"
-          >
-            <GithubIcon className="size-5" />
-          </a>
+          {app.launched && (
+            <a
+              href={app.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Can-Opener on GitHub"
+              className="hidden rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground md:inline-flex"
+            >
+              <GithubIcon className="size-5" />
+            </a>
+          )}
 
           <ThemeToggle />
 
@@ -87,17 +91,21 @@ const Header = () => {
               {link.label}
             </a>
           ))}
-          <a href={app.docsUrl} className={linkClass}>
-            Docs
-          </a>
-          <a
-            href={app.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClass}
-          >
-            GitHub
-          </a>
+          {app.launched && (
+            <>
+              <a href={app.docsUrl} className={linkClass}>
+                Docs
+              </a>
+              <a
+                href={app.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                GitHub
+              </a>
+            </>
+          )}
         </nav>
       )}
     </header>

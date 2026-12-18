@@ -3,17 +3,22 @@
  */
 const app = {
   // Product id in the omni-api catalog SSOT (`catalog/products.ts` `id`)
+  // `bun brand:sync` pulls this product's logo kit into `public/brand`
   productId: "can-opener",
   name: "Can-Opener",
   // Catalog symbol mirrors the omni-api catalog SSOT
   icon: "🥫",
-  tagline: "Pop the lid on closed source",
+  tagline: "Rebuild the tools you use as software you own",
   description:
-    "Can-Opener is a CLI that turns a closed-source repository into one that is ready to publish: secrets scrubbed from the code and its history, a license on every file, and the community files an open project needs.",
+    "Can-Opener rebuilds a tool as an independent, open-source reimplementation under the license you choose, through a clean-room process that ends in a provenance report you can check.",
   url: "https://can-opener.omni.dev",
+  // Before the CLI, docs, repo, and terms are public (launch 2027-01-01), hide
+  // links to them and show the launch date instead of install commands
+  launched: false,
+  launchDate: "January 1, 2027",
   docsUrl: "https://docs.omni.dev/products/can-opener",
   repoUrl: "https://github.com/omnidotdev/can-opener",
-  releasesUrl: "https://github.com/omnidotdev/can-opener/releases/latest",
+  termsUrl: "https://omni.dev/legal/can-opener",
   socials: {
     discord: "https://discord.gg/omnidotdev",
     threads: "https://www.threads.com/@omnidotdev",

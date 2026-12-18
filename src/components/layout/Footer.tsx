@@ -15,7 +15,9 @@ const socials: {
   href: string;
   Icon: ComponentType<{ className?: string }>;
 }[] = [
-  { label: "GitHub", href: app.repoUrl, Icon: GithubIcon },
+  ...(app.launched
+    ? [{ label: "GitHub", href: app.repoUrl, Icon: GithubIcon }]
+    : []),
   { label: "Threads", href: app.socials.threads, Icon: ThreadsIcon },
   { label: "X", href: app.socials.x, Icon: XIcon },
   { label: "Discord", href: app.socials.discord, Icon: DiscordIcon },
@@ -30,7 +32,7 @@ const socials: {
 const Footer = () => (
   <AppFooter
     appSymbol={app.icon}
-    docsUrl={app.docsUrl}
+    docsUrl={app.launched ? app.docsUrl : undefined}
     orgUrl={app.organization.url}
     className="border-t py-6"
     socials={socials.map(({ label, href, Icon }) => (
