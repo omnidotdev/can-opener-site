@@ -4,7 +4,7 @@ const stacks = [
   {
     title: "Mirror",
     description:
-      "The default. Can-Opener detects the original's stack and builds in the closest match.",
+      "The default. Can Opener detects the original's stack and builds in the closest match.",
   },
   {
     title: "Pick a profile",

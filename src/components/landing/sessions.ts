@@ -18,7 +18,7 @@ const stage = (name: string, detail: string): TermLine => ({
 export const rebuildSession: TermLine[] = [
   {
     type: "cmd",
-    text: "can-opener rebuild https://notes.example.com --name jotter",
+    text: "can open https://notes.example.com --name jotter",
   },
   stage("Scout", "no open alternative found"),
   stage("Study", "14 screens, 9 flows, 22 API shapes"),

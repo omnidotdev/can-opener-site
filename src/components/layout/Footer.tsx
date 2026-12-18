@@ -26,7 +26,7 @@ const socials: {
 /**
  * Layout footer. Renders the shared Omni `<AppFooter>`, which bakes in the
  * "Made with <symbol> by Omni" credit, the omni.dev link, and the legal links so
- * they can't drift. Can-Opener supplies only its catalog symbol, docs link, and
+ * they can't drift. Can Opener supplies only its catalog symbol, docs link, and
  * social block
  */
 const Footer = () => (

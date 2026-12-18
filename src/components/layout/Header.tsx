@@ -55,7 +55,7 @@ const Header = () => {
               href={app.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Can-Opener on GitHub"
+              aria-label="Can Opener on GitHub"
               className="hidden rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground md:inline-flex"
             >
               <GithubIcon className="size-5" />

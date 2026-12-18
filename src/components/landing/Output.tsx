@@ -53,7 +53,7 @@ const Output = () => (
       </ul>
 
       <p className="mt-8 text-center text-muted-foreground text-sm">
-        Can-Opener works best on small and medium tools. It handles source
+        Can Opener works best on small and medium tools. It handles source
         repositories and web apps you are logged out of.
       </p>
     </div>

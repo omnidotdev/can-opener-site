@@ -6,7 +6,7 @@ import { createFileRoute } from "@tanstack/react-router";
  * `robots.txt`. Add each new public page here
  */
 const sitemap = createSitemapHandler({
-  origin: "https://can-opener.omni.dev",
+  origin: "https://canopener.omni.dev",
   paths: ["/"],
 });
 

@@ -6,7 +6,7 @@ import { createFileRoute } from "@tanstack/react-router";
  * sitemap on the same host
  */
 const robots = createRobotsHandler({
-  comments: ["Can-Opener"],
+  comments: ["Can Opener"],
   disallow: ["/api/"],
   sitemaps: ["/sitemap.xml"],
 });
