@@ -18,7 +18,7 @@ const stage = (name: string, detail: string): TermLine => ({
 export const rebuildSession: TermLine[] = [
   {
     type: "cmd",
-    text: "can-opener rebuild https://notes.example.com --name quillpad",
+    text: "can-opener rebuild https://notes.example.com --name jotter",
   },
   stage("Scout", "no open alternative found"),
   stage("Study", "14 screens, 9 flows, 22 API shapes"),
@@ -31,7 +31,7 @@ export const rebuildSession: TermLine[] = [
     type: "out",
     parts: [
       ["plain", "Parity  "],
-      ["pass", "18 of 21 checked behaviors match"],
+      ["pass", "18 of 21 checked behaviors match the original"],
     ],
   },
   {
@@ -45,14 +45,14 @@ export const rebuildSession: TermLine[] = [
     type: "out",
     parts: [
       ["plain", "Output  "],
-      ["muted", "./quillpad"],
+      ["muted", ".can-opener/runs/20270101-090000-ab12/build"],
     ],
   },
   {
     type: "out",
     parts: [
       ["plain", "Report  "],
-      ["muted", ".can-opener/run-01/provenance.md"],
+      ["muted", ".can-opener/runs/20270101-090000-ab12/audit/REPORT.md"],
     ],
   },
 ];
