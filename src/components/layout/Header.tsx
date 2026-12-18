@@ -9,10 +9,10 @@ import ThemeToggle from "@/components/layout/ThemeToggle";
 import app from "@/lib/config/app.config";
 
 const navLinks = [
-  { label: "How it works", href: "/#pipeline" },
-  { label: "Readiness", href: "/#readiness" },
-  { label: "Config", href: "/#config" },
-  { label: "Install", href: "/#install" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "The wall", href: "/#the-wall" },
+  { label: "Output", href: "/#output" },
+  { label: "Responsible use", href: "/#responsible-use" },
 ];
 
 const linkClass =
@@ -30,7 +30,7 @@ const Header = () => {
         <div className="flex items-center gap-6">
           <Link to="/" aria-label={`${app.name} home`}>
             <LogoLockup
-              logo={<CanMark className="size-7 text-foreground" />}
+              logo={<CanMark small className="size-7 text-primary" />}
               name={app.name}
             />
           </Link>

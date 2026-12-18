@@ -16,7 +16,9 @@ describe("createMetaTags", () => {
     const tags = createMetaTags();
 
     expect(tags[0]).toEqual({ title: "Can-Opener" });
-    expect(contentOf(tags, "description")).toBe("Pop the lid on closed source");
+    expect(contentOf(tags, "description")).toBe(
+      "Rebuild the tools you use as software you own",
+    );
     expect(contentOf(tags, "og:url")).toBe("https://can-opener.omni.dev");
     expect(contentOf(tags, "keywords")).toBeUndefined();
   });

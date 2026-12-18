@@ -12,9 +12,7 @@
  *
  * The neutrals are tinplate, a cool steel grey. The primary is the light that
  * falls into a can when the lid lifts: a bright chartreuse on the dark tin,
- * deepened in light mode so it carries text at AA. The motif is the rim: the
- * mark, the readiness gauge, and the hero rings are all the can seen from
- * above, and the readiness score is drawn as the cut traveling around the rim
+ * deepened in light mode so it carries text at AA
  */
 @theme {
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
@@ -174,21 +172,6 @@
     );
   }
 
-  /* The mark's lid lifts a little further on hover, widening the light */
-  .can-mark .can-lid {
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .can-mark:hover .can-lid,
-  a:hover .can-mark .can-lid {
-    transform: translate(1px, -1px);
-  }
-
-  /* The readiness cut: the arc travels around the rim to the score */
-  .rim-cut {
-    transition: stroke-dasharray 1.6s cubic-bezier(0.2, 0, 0, 1);
-  }
-
   /* Typed commands in the terminal: revealed one character cell at a time */
   .term-type {
     display: inline-block;
@@ -209,16 +192,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .term-type,
-    .rim-cut,
-    .can-mark .can-lid {
+    .term-type {
       animation: none;
       transition: none;
-    }
-
-    .can-mark:hover .can-lid,
-    a:hover .can-mark .can-lid {
-      transform: none;
     }
   }
 }
