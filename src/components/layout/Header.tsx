@@ -41,22 +41,26 @@ const Header = () => {
                 {link.label}
               </a>
             ))}
-            <a href={app.docsUrl} className={linkClass}>
-              Docs
-            </a>
+            {app.launched && (
+              <a href={app.docsUrl} className={linkClass}>
+                Docs
+              </a>
+            )}
           </nav>
         </div>
 
         <div className="flex items-center gap-1">
-          <a
-            href={app.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Can-Opener on GitHub"
-            className="hidden rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground md:inline-flex"
-          >
-            <GithubIcon className="size-5" />
-          </a>
+          {app.launched && (
+            <a
+              href={app.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Can-Opener on GitHub"
+              className="hidden rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground md:inline-flex"
+            >
+              <GithubIcon className="size-5" />
+            </a>
+          )}
 
           <ThemeToggle />
 
@@ -87,17 +91,21 @@ const Header = () => {
               {link.label}
             </a>
           ))}
-          <a href={app.docsUrl} className={linkClass}>
-            Docs
-          </a>
-          <a
-            href={app.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClass}
-          >
-            GitHub
-          </a>
+          {app.launched && (
+            <>
+              <a href={app.docsUrl} className={linkClass}>
+                Docs
+              </a>
+              <a
+                href={app.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                GitHub
+              </a>
+            </>
+          )}
         </nav>
       )}
     </header>

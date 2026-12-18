@@ -12,6 +12,10 @@ const app = {
   description:
     "Can-Opener rebuilds a tool as an independent, open-source reimplementation under the license you choose, through a clean-room process that ends in a provenance report you can check.",
   url: "https://can-opener.omni.dev",
+  // Before the CLI, docs, repo, and terms are public (launch 2027-01-01), hide
+  // links to them and show the launch date instead of install commands
+  launched: false,
+  launchDate: "January 1, 2027",
   docsUrl: "https://docs.omni.dev/products/can-opener",
   repoUrl: "https://github.com/omnidotdev/can-opener",
   termsUrl: "https://omni.dev/legal/can-opener",

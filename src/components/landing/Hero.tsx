@@ -32,35 +32,43 @@ const Hero = () => (
           clean-room process with a report you can check.
         </p>
 
-        <div className="flex flex-wrap gap-3">
-          <Button size="lg" className="gap-2" asChild>
-            <a href={app.docsUrl}>
-              Get started <ArrowRight className="size-4" />
-            </a>
-          </Button>
-          <Button size="lg" variant="outline" className="gap-2" asChild>
-            <a href={app.repoUrl} target="_blank" rel="noopener noreferrer">
-              <GithubIcon className="size-4" /> GitHub
-            </a>
-          </Button>
-        </div>
-
-        <div className="flex w-full max-w-full flex-col gap-2 sm:w-auto">
-          {INSTALL_COMMANDS.map((command) => (
-            <div
-              key={command}
-              className="flex max-w-full items-center gap-2 rounded-xl border border-tin-800 bg-tin-950 py-1 pr-1 pl-4 font-mono font-stretch-semi-condensed text-tin-100 text-xs sm:text-sm"
-            >
-              <span aria-hidden="true" className="select-none text-lid-400">
-                $
-              </span>
-              <span className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap">
-                {command}
-              </span>
-              <CopyButton value={command} label={`Copy: ${command}`} />
+        {app.launched ? (
+          <>
+            <div className="flex flex-wrap gap-3">
+              <Button size="lg" className="gap-2" asChild>
+                <a href={app.docsUrl}>
+                  Get started <ArrowRight className="size-4" />
+                </a>
+              </Button>
+              <Button size="lg" variant="outline" className="gap-2" asChild>
+                <a href={app.repoUrl} target="_blank" rel="noopener noreferrer">
+                  <GithubIcon className="size-4" /> GitHub
+                </a>
+              </Button>
             </div>
-          ))}
-        </div>
+
+            <div className="flex w-full max-w-full flex-col gap-2 sm:w-auto">
+              {INSTALL_COMMANDS.map((command) => (
+                <div
+                  key={command}
+                  className="flex max-w-full items-center gap-2 rounded-xl border border-tin-800 bg-tin-950 py-1 pr-1 pl-4 font-mono font-stretch-semi-condensed text-tin-100 text-xs sm:text-sm"
+                >
+                  <span aria-hidden="true" className="select-none text-lid-400">
+                    $
+                  </span>
+                  <span className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap">
+                    {command}
+                  </span>
+                  <CopyButton value={command} label={`Copy: ${command}`} />
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <p className="rounded-xl border border-tin-800 bg-tin-950 px-4 py-3 font-mono text-sm text-tin-100">
+            Available {app.launchDate}
+          </p>
+        )}
       </div>
 
       <div className="relative min-w-0 lg:col-span-7">

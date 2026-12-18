@@ -33,13 +33,15 @@ const Responsible = () => (
         ))}
       </ul>
 
-      <div className="mt-8 flex justify-center">
-        <Button size="lg" variant="outline" className="gap-2" asChild>
-          <a href={app.termsUrl}>
-            Read the terms <ArrowRight className="size-4" />
-          </a>
-        </Button>
-      </div>
+      {app.launched && (
+        <div className="mt-8 flex justify-center">
+          <Button size="lg" variant="outline" className="gap-2" asChild>
+            <a href={app.termsUrl}>
+              Read the terms <ArrowRight className="size-4" />
+            </a>
+          </Button>
+        </div>
+      )}
     </div>
   </section>
 );
