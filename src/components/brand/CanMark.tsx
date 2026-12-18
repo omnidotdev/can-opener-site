@@ -21,7 +21,7 @@ const SMALL = {
 };
 
 /**
- * Can-Opener mark: a handheld can opener. Filled with the current text color, so
+ * Can Opener mark: a handheld can opener. Filled with the current text color, so
  * set it with a text utility such as `text-primary`
  */
 const CanMark = ({ small = false, className, ...rest }: Props) => {

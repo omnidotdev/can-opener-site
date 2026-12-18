@@ -1,6 +1,6 @@
-# Can-Opener Website
+# Can Opener Website
 
-Product website for [Can-Opener](https://can-opener.omni.dev), built with [TanStack Start](https://tanstack.com/start).
+Product website for [Can Opener](https://canopener.omni.dev), built with [TanStack Start](https://tanstack.com/start).
 
 ## Features
 

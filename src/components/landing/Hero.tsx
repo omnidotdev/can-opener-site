@@ -27,7 +27,7 @@ const Hero = () => (
         </h1>
 
         <p className="max-w-xl text-lg text-muted-foreground leading-relaxed">
-          Point Can-Opener at a tool and it writes an independent
+          Point Can Opener at a tool and it writes an independent
           reimplementation under the open-source license you choose, through a
           clean-room process with a report you can check.
         </p>
