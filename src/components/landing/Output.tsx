@@ -1,3 +1,4 @@
+import AuditExcerpt from "./AuditExcerpt";
 import SectionHeading from "./SectionHeading";
 
 const outputs = [
@@ -52,7 +53,21 @@ const Output = () => (
         ))}
       </ul>
 
-      <p className="mt-8 text-center text-muted-foreground text-sm">
+      <div className="mt-24 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+        <div className="flex flex-col gap-4 lg:col-span-4 lg:pt-6">
+          <h3 className="font-bold text-2xl tracking-tight md:text-3xl">
+            A report you can check
+          </h3>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            The audit uses no model. It compares the rebuild with what the study
+            saw and writes every result into the provenance report. A failed
+            check stops the run before you sign.
+          </p>
+        </div>
+        <AuditExcerpt className="min-w-0 lg:col-span-8" />
+      </div>
+
+      <p className="mt-16 text-center text-muted-foreground text-sm">
         Can Opener works best on small and medium tools. It handles source
         repositories and web apps you are logged out of.
       </p>
