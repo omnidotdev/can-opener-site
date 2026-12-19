@@ -1,57 +1,129 @@
-import { Check, FileText, Minus, X } from "lucide-react";
+import { Check, FileText, X } from "lucide-react";
 
 import cn from "@/lib/utils";
 
-import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
 
-type Status = "pass" | "warn" | "fail";
+// Fixed report header text, as the CLI writes it
+const DISCLAIMER =
+  "AI-assisted independent reimplementation. This report records the process used; it is not legal advice and does not guarantee the absence of infringement. The user who ran this process is responsible for its use.";
 
-const statusStyle: Record<
-  Status,
-  { icon: LucideIcon; word: string; className: string }
-> = {
-  pass: { icon: Check, word: "pass", className: "text-primary" },
-  warn: { icon: Minus, word: "warn", className: "text-warn" },
-  fail: { icon: X, word: "fail", className: "text-destructive" },
-};
+/** A file path, set in the terminal face */
+const Code = ({ children }: { children: ReactNode }) => (
+  <code className="font-mono font-stretch-semi-condensed text-foreground text-xs">
+    {children}
+  </code>
+);
 
-// Sample findings from a made-up run that the audit stopped
-const rows: { status: Status; check: string; detail: string }[] = [
+interface CheckLine {
+  name: string;
+  passed: boolean;
+  /** Verdict word, when it differs from the usual passed or FAILED */
+  verdict?: string;
+  detail: string;
+  /** Indented lines under the check */
+  items?: ReactNode[];
+}
+
+// Sample checks from a made-up run that the audit stopped, in report order
+const checks: CheckLine[] = [
   {
-    status: "warn",
-    check: "Code clones",
-    detail: "One file pair at 0.18 similarity, recorded. The limit is 0.30.",
+    name: "Filter leak check",
+    passed: true,
+    verdict: "passed",
+    detail: "(1 fix round(s), 2 flagged for review)",
   },
   {
-    status: "pass",
-    check: "Shared text",
-    detail: "Longest run shared with the original is 5 tokens.",
+    name: "Code clones",
+    passed: true,
+    detail:
+      "64 rebuild file(s) against 71 original file(s); highest similarity 0.18 (fails above 0.30), longest shared run 9 tokens (fails at 25 or more); pairs above 0.15 are listed",
+    items: [
+      <>
+        <Code>build/src/lib/sort.ts</Code>: similarity 0.18, longest run 9
+        tokens
+      </>,
+    ],
   },
   {
-    status: "fail",
-    check: "Images",
-    detail: "build/public/icon.png matches an image from the original.",
+    name: "Text overlap",
+    passed: true,
+    detail:
+      "38 rebuild text(s) against 41 original text(s); any shared run of 12 or more tokens fails",
   },
   {
-    status: "pass",
-    check: "Names",
-    detail: "No names from the original appear in the rebuild.",
+    name: "Images",
+    passed: false,
+    detail:
+      "6 rebuild image(s) against 9 original image(s); a match is 6 bits or fewer apart on a 64-bit perceptual hash; 0 skipped",
+    items: [
+      <>
+        <Code>build/public/icon.png</Code> matches an original image (3 bits
+        apart)
+      </>,
+    ],
   },
   {
-    status: "pass",
-    check: "Dependencies",
-    detail: "The rebuild does not depend on the package it reimplements.",
+    name: "Names and markers",
+    passed: true,
+    detail: "58 rebuild text file(s) searched",
   },
   {
-    status: "pass",
-    check: "Coverage",
-    detail: "Every file in the rebuild was checked.",
+    name: "Identical files",
+    passed: true,
+    detail:
+      "64 rebuild file(s) against 71 original file(s) by SHA-256 (files under 64 bytes and canonical license texts are left out)",
+  },
+  {
+    name: "Split small files",
+    passed: true,
+    detail: "7 file(s) under 64 bytes joined per kind and compared",
+  },
+  {
+    name: "Dependencies",
+    passed: true,
+    detail:
+      "the original is not a package; 1 manifest(s) and 23 dependencies read",
   },
 ];
 
+const Mark = ({ passed }: { passed: boolean }) => {
+  const Icon = passed ? Check : X;
+
+  return (
+    <Icon
+      aria-hidden="true"
+      className={cn(
+        "mt-0.5 size-4 shrink-0",
+        passed ? "text-primary" : "text-destructive",
+      )}
+    />
+  );
+};
+
+const Verdict = ({ passed, word }: { passed: boolean; word?: string }) => (
+  <span
+    className={cn(
+      "font-semibold",
+      passed ? "text-primary" : "text-destructive",
+    )}
+  >
+    {word ?? (passed ? "passed" : "FAILED")}
+  </span>
+);
+
+const Heading = ({ children }: { children: ReactNode }) => (
+  <p className="font-semibold">
+    <span aria-hidden="true" className="text-muted-foreground">
+      ##{" "}
+    </span>
+    {children}
+  </p>
+);
+
 /**
- * A styled excerpt of `audit/REPORT.md`, with a word and a mark on every
- * status.
+ * A trimmed, styled excerpt of `audit/REPORT.md` in the CLI's own format, with
+ * a word and a mark on every verdict.
  */
 const AuditExcerpt = ({ className }: { className?: string }) => (
   <figure className={cn("flex flex-col gap-3", className)}>
@@ -61,64 +133,78 @@ const AuditExcerpt = ({ className }: { className?: string }) => (
         audit/REPORT.md
       </div>
 
-      <div className="flex flex-col gap-5 p-5 sm:p-6">
-        <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-5 p-5 text-sm leading-relaxed sm:p-6">
+        <div className="flex flex-col gap-3">
           <p className="font-bold text-xl">Provenance report</p>
-          <p className="text-muted-foreground text-sm leading-relaxed">
-            This report records the process used. It is not legal advice and
-            does not guarantee the absence of infringement.
+          <p className="border-l-2 pl-3 text-muted-foreground">{DISCLAIMER}</p>
+          <p className="flex items-center gap-2">
+            Audit result:
+            <span className="inline-flex items-center gap-1 font-bold text-destructive">
+              <X aria-hidden="true" className="size-4" />
+              Failed
+            </span>
           </p>
+          <p className="text-muted-foreground">Not signed.</p>
         </div>
 
         <div className="flex flex-col gap-2">
-          <p className="font-semibold">Audit</p>
-          <ul className="flex flex-col divide-y rounded-xl border">
-            {rows.map(({ status, check, detail }) => {
-              const { icon: Icon, word, className: tone } = statusStyle[status];
-
-              return (
-                <li
-                  key={check}
-                  className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:gap-4"
-                >
-                  <span
-                    className={cn(
-                      "flex w-20 shrink-0 items-center gap-1.5 font-mono font-semibold font-stretch-semi-condensed text-sm",
-                      tone,
-                    )}
-                  >
-                    <Icon aria-hidden="true" className="size-4 self-center" />
-                    {word}
-                  </span>
-                  <span className="w-32 shrink-0 font-semibold text-sm">
-                    {check}
-                  </span>
-                  <span className="text-muted-foreground text-sm leading-relaxed">
-                    {detail}
-                  </span>
-                </li>
-              );
-            })}
+          <Heading>Failures</Heading>
+          <ul className="flex flex-col gap-1">
+            <li className="flex gap-2">
+              <Mark passed={false} />
+              <span>assets: 1 image match(es)</span>
+            </li>
           </ul>
         </div>
 
+        <p className="text-center font-mono font-stretch-semi-condensed text-muted-foreground text-xs">
+          Target, attestations and models left out of this excerpt
+        </p>
+
         <div className="flex flex-col gap-2">
-          <p className="font-semibold">Failures</p>
-          <p className="text-muted-foreground text-sm leading-relaxed">
-            The run stops here and the report keeps the failure. Replace the
-            image, then run{" "}
-            <code className="font-mono font-stretch-semi-condensed text-foreground">
-              can audit
-            </code>{" "}
-            again.
-          </p>
+          <Heading>Checks</Heading>
+          <ul className="flex flex-col divide-y rounded-xl border">
+            {checks.map(({ name, passed, verdict, detail, items }) => (
+              <li key={name} className="flex gap-2.5 px-4 py-3">
+                <Mark passed={passed} />
+                <div className="flex min-w-0 flex-col gap-1.5">
+                  <p>
+                    <span className="font-semibold">{name}:</span>{" "}
+                    <Verdict passed={passed} word={verdict} />
+                    {verdict ? " " : ". "}
+                    <span className="text-muted-foreground">{detail}</span>
+                  </p>
+                  {items && (
+                    <ul className="flex flex-col gap-1 border-l-2 pl-3">
+                      {items.map((item, i) => (
+                        <li
+                          // biome-ignore lint/suspicious/noArrayIndexKey: static, never reordered
+                          key={i}
+                          className={cn(
+                            "break-words",
+                            passed
+                              ? "text-muted-foreground"
+                              : "text-destructive",
+                          )}
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        <Heading>Coverage</Heading>
       </div>
     </div>
 
     <figcaption className="text-center text-muted-foreground text-xs">
-      A sample report from a run the audit stopped. The run and its findings are
-      made up.
+      A trimmed sample report from a made-up run the audit stopped, not the run
+      shown above. Its files and findings are made up.
     </figcaption>
   </figure>
 );
