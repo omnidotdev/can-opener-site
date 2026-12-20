@@ -5,7 +5,7 @@ const safeguards = [
   {
     title: "A sandbox for the build",
     description:
-      "The builder runs in a container that mounts only the spec. The network allows package registries and the model endpoint, nothing else.",
+      "The builder runs in a container that mounts only the spec. Its network reaches package registries and nothing else.",
   },
   {
     title: "Leak checks that gate the spec",

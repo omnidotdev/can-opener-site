@@ -25,7 +25,7 @@ const stages = [
   {
     name: "Verify",
     description:
-      "Parity scenarios run against the original and the rebuild. A data importer is checked against a sample export.",
+      "Parity scenarios run against the rebuild, and against the original for web targets. A data importer is checked against a sample export.",
   },
   {
     name: "Audit",
