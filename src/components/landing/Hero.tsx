@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 import app from "@/lib/config/app.config";
 import CopyButton from "./CopyButton";
+import RimGauge from "./RimGauge";
 import { rebuildSession } from "./sessions";
 import Terminal from "./Terminal";
 
@@ -13,15 +14,16 @@ const INSTALL_COMMANDS = [
 ];
 
 /**
- * Hero: the promise, a plain description, install commands, and a sample run.
+ * Hero: the promise, a plain description, install commands, the rim gauge,
+ * and a sample run.
  */
 const Hero = () => (
   <section className="relative isolate overflow-hidden">
     <div aria-hidden="true" className="lid-light absolute inset-0 -z-10" />
 
-    <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 pt-16 pb-20 md:px-6 md:pt-24 lg:grid-cols-12 lg:gap-10 lg:pb-28">
-      <div className="flex min-w-0 flex-col items-start gap-6 lg:col-span-5">
-        <h1 className="font-extrabold text-4xl leading-none tracking-tight sm:text-5xl">
+    <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 pt-16 pb-20 md:px-6 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-28">
+      <div className="flex min-w-0 flex-col items-start gap-6 lg:col-span-7">
+        <h1 className="font-extrabold text-4xl leading-none tracking-tight sm:text-5xl lg:text-6xl">
           <span className="block">Rebuild the tools you use as</span>
           <span className="block text-primary">software you own.</span>
         </h1>
@@ -71,7 +73,9 @@ const Hero = () => (
         )}
       </div>
 
-      <div className="relative min-w-0 lg:col-span-7">
+      <RimGauge className="max-w-md lg:col-span-5" />
+
+      <div className="relative mx-auto w-full min-w-0 max-w-4xl lg:col-span-12">
         <Terminal title="~/projects" lines={rebuildSession} animate />
         <p className="mt-3 text-center text-muted-foreground text-xs">
           A sample run. The target and its names are made up.

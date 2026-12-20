@@ -191,10 +191,87 @@
     }
   }
 
+  /* The cutting wheel turning as it rides the rim */
+  .rim-wheel-spin {
+    animation: rim-wheel-spin 0.9s linear infinite;
+  }
+
+  @keyframes rim-wheel-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Wall diagram: what the study side sends stops at the wall and bounces */
+  .wall-bounce {
+    animation: wall-bounce 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite both;
+    animation-delay: var(--delay, 0s);
+  }
+
+  @keyframes wall-bounce {
+    0% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+    8% {
+      opacity: 1;
+    }
+    42% {
+      transform: translateX(var(--travel));
+    }
+    52% {
+      transform: translateX(calc(var(--travel) - 18px));
+    }
+    60% {
+      opacity: 1;
+      transform: translateX(calc(var(--travel) - 10px));
+    }
+    72%,
+    100% {
+      opacity: 0;
+      transform: translateX(calc(var(--travel) - 10px));
+    }
+  }
+
+  /* Wall diagram: the filtered spec passes through the slot */
+  .wall-pass {
+    animation: wall-pass 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite both;
+    animation-delay: var(--delay, 0s);
+  }
+
+  @keyframes wall-pass {
+    0% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+    8% {
+      opacity: 1;
+    }
+    70% {
+      opacity: 1;
+      transform: translateX(var(--travel));
+    }
+    80%,
+    100% {
+      opacity: 0;
+      transform: translateX(var(--travel));
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .term-type {
       animation: none;
       transition: none;
+    }
+
+    .rim-wheel-spin {
+      animation: none;
+    }
+
+    .wall-bounce,
+    .wall-pass {
+      display: none;
+      animation: none;
     }
   }
 }

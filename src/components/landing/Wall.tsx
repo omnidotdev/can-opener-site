@@ -1,14 +1,5 @@
-import { Check, X } from "lucide-react";
-
 import SectionHeading from "./SectionHeading";
-
-const crosses = ["The filtered spec", "The stack you chose"];
-const stays = [
-  "Source code",
-  "Copied text",
-  "Images and other assets",
-  "Names and branding",
-];
+import WallDiagram from "./WallDiagram";
 
 const safeguards = [
   {
@@ -41,33 +32,7 @@ const Wall = () => (
         them.
       </SectionHeading>
 
-      <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border bg-card p-6">
-          <h3 className="font-semibold text-xl">What crosses</h3>
-          <ul className="mt-4 flex flex-col gap-3">
-            {crosses.map((item) => (
-              <li key={item} className="flex items-center gap-3">
-                <Check aria-hidden="true" className="size-5 text-primary" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="rounded-2xl border bg-card p-6">
-          <h3 className="font-semibold text-xl">What never does</h3>
-          <ul className="mt-4 flex flex-col gap-3">
-            {stays.map((item) => (
-              <li key={item} className="flex items-center gap-3">
-                <X
-                  aria-hidden="true"
-                  className="size-5 text-muted-foreground"
-                />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <WallDiagram className="mt-16" />
 
       <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
         {safeguards.map(({ title, description }) => (

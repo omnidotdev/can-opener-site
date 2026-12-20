@@ -1,3 +1,4 @@
+import BeforeAfter from "./BeforeAfter";
 import SectionHeading from "./SectionHeading";
 
 const stages = [
@@ -65,6 +66,20 @@ const HowItWorks = () => (
           </li>
         ))}
       </ol>
+
+      <div className="mt-24 flex flex-col gap-4">
+        <h3 className="font-bold text-2xl tracking-tight md:text-3xl">
+          The same behavior, its own code
+        </h3>
+        <p className="max-w-2xl text-lg text-muted-foreground leading-relaxed">
+          For a web app, Verify plays the same scenarios against the original
+          and the rebuild and counts the behaviors that match. The rebuild is
+          written from the filtered spec alone, in its own code and its own
+          words.
+        </p>
+      </div>
+
+      <BeforeAfter className="mt-10" />
     </div>
   </section>
 );
