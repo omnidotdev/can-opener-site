@@ -13,7 +13,7 @@ const outputs = [
   {
     title: "Parity tests",
     description:
-      "Scenarios that check the rebuild against the original, with a count of how many behaviors match.",
+      "Scenarios that check how the rebuild behaves (for web apps, against the original too), with a count of how many behaviors match.",
   },
   {
     title: "A data importer",

@@ -23,6 +23,7 @@ const models = [
   },
   {
     title: "Synapse",
+    href: "https://synapse.omni.dev",
     description: "Omni's AI gateway, if you would rather not manage keys.",
   },
   {
@@ -36,14 +37,25 @@ const Column = ({
   items,
 }: {
   heading: string;
-  items: { title: string; description: string }[];
+  items: { title: string; href?: string; description: string }[];
 }) => (
   <div className="flex flex-col gap-4">
     <h3 className="font-semibold text-xl">{heading}</h3>
     <ul className="flex flex-col gap-4">
-      {items.map(({ title, description }) => (
+      {items.map(({ title, href, description }) => (
         <li key={title} className="rounded-2xl border bg-card p-5">
-          <h4 className="font-semibold">{title}</h4>
+          <h4 className="font-semibold">
+            {href ? (
+              <a
+                href={href}
+                className="underline decoration-primary underline-offset-4 hover:text-primary"
+              >
+                {title}
+              </a>
+            ) : (
+              title
+            )}
+          </h4>
           <p className="mt-1.5 text-muted-foreground text-sm leading-relaxed">
             {description}
           </p>
