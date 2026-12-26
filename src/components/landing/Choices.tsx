@@ -24,7 +24,8 @@ const models = [
   {
     title: "Synapse",
     href: "https://synapse.omni.dev",
-    description: "Omni's AI gateway, if you would rather not manage keys.",
+    description:
+      "Omni's AI gateway. Route your own provider keys through it, or pay as you go with prepaid credits on Synapse Pro or Team.",
   },
   {
     title: "A local endpoint",
