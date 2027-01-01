@@ -14,7 +14,7 @@ const app = {
   url: "https://canopener.omni.dev",
   // Before the CLI, docs, repo, and terms are public (launch 2027-01-01), hide
   // links to them and show the launch date instead of install commands
-  launched: false,
+  launched: true,
   launchDate: "January 1, 2027",
   docsUrl: "https://docs.omni.dev/products/can-opener",
   repoUrl: "https://github.com/omnidotdev/can-opener",
