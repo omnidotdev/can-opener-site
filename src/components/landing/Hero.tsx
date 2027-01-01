@@ -14,7 +14,7 @@ const INSTALL_COMMANDS = [
 ];
 
 /**
- * Hero: the promise, a plain description, install commands, the rim gauge,
+ * Hero: the promise, a plain description, the license switch, install commands, the rim gauge,
  * and a sample run.
  */
 const Hero = () => (
@@ -24,14 +24,20 @@ const Hero = () => (
     <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 pt-16 pb-20 md:px-6 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-28">
       <div className="flex min-w-0 flex-col items-start gap-6 lg:col-span-7">
         <h1 className="font-extrabold text-4xl leading-none tracking-tight sm:text-5xl lg:text-6xl">
-          <span className="block">Rebuild the tools you use as</span>
-          <span className="block text-primary">software you own.</span>
+          <span className="block">Turn closed source</span>
+          <span className="block text-primary">into open source.</span>
         </h1>
 
         <p className="max-w-xl text-lg text-muted-foreground leading-relaxed">
-          Point Can Opener at a tool and it writes an independent
-          reimplementation under the open-source license you choose, through a
-          clean-room process with a report you can check.
+          Point Can Opener at an app. AI studies what it does, then rebuilds it
+          from scratch, with its own code, under the license you choose.
+        </p>
+
+        <p className="max-w-xl text-lg text-muted-foreground leading-relaxed">
+          <span className="font-semibold text-foreground">
+            Already open source?
+          </span>{" "}
+          Rebuild it the same way to get a version under a different license.
         </p>
 
         {app.launched ? (
