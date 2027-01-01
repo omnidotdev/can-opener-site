@@ -24,13 +24,14 @@ const Hero = () => (
     <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 pt-16 pb-20 md:px-6 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-28">
       <div className="flex min-w-0 flex-col items-start gap-6 lg:col-span-7">
         <h1 className="font-extrabold text-4xl leading-none tracking-tight sm:text-5xl lg:text-6xl">
-          <span className="block">Turn closed source</span>
-          <span className="block text-primary">into open source.</span>
+          <span className="block">Open source</span>
+          <span className="block text-primary">anything.</span>
         </h1>
 
         <p className="max-w-xl text-lg text-muted-foreground leading-relaxed">
-          Point Can Opener at an app. AI studies what it does, then rebuilds it
-          from scratch, with its own code, under the license you choose.
+          Point it at an app, even a closed-source one. Can Opener studies what
+          it does, then rebuilds it from scratch, with its own code, under the
+          license you choose.
         </p>
 
         <p className="max-w-xl text-lg text-muted-foreground leading-relaxed">

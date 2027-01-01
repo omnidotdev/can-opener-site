@@ -8,7 +8,7 @@ const app = {
   name: "Can Opener",
   // Catalog symbol mirrors the omni-api catalog SSOT
   icon: "🥫",
-  tagline: "Turn closed source into open source",
+  tagline: "Open source anything",
   description:
     "Can Opener studies what an app does, then rebuilds it from scratch with its own code, under the license you choose. It works on closed-source apps and on open-source projects whose license you want to change.",
   url: "https://canopener.omni.dev",
