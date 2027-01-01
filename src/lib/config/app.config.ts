@@ -8,13 +8,13 @@ const app = {
   name: "Can Opener",
   // Catalog symbol mirrors the omni-api catalog SSOT
   icon: "🥫",
-  tagline: "Rebuild the tools you use as software you own",
+  tagline: "Turn closed source into open source",
   description:
-    "Can Opener rebuilds a tool as an independent, open-source reimplementation under the license you choose, through a clean-room process that ends in a provenance report you can check.",
+    "Can Opener studies what an app does, then rebuilds it from scratch with its own code, under the license you choose. It works on closed-source apps and on open-source projects whose license you want to change.",
   url: "https://canopener.omni.dev",
   // Before the CLI, docs, repo, and terms are public (launch 2027-01-01), hide
   // links to them and show the launch date instead of install commands
-  launched: false,
+  launched: true,
   launchDate: "January 1, 2027",
   docsUrl: "https://docs.omni.dev/products/can-opener",
   repoUrl: "https://github.com/omnidotdev/can-opener",

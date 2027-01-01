@@ -68,8 +68,8 @@ const Output = () => (
       </div>
 
       <p className="mt-16 text-center text-muted-foreground text-sm">
-        Can Opener works best on small and medium tools. It handles source
-        repositories and web apps you are logged out of.
+        Can Opener works best on small and medium tools. A rebuild from a folder
+        of material can only be as complete as what you put in it.
       </p>
     </div>
   </section>
