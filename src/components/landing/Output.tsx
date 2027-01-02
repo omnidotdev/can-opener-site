@@ -1,3 +1,4 @@
+import app from "@/lib/config/app.config";
 import AuditExcerpt from "./AuditExcerpt";
 import SectionHeading from "./SectionHeading";
 
@@ -53,15 +54,28 @@ const Output = () => (
         ))}
       </ul>
 
-      <div className="mt-24 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+      <div
+        id="not-a-copy"
+        className="mt-24 grid scroll-mt-20 grid-cols-1 items-start gap-10 lg:grid-cols-12"
+      >
         <div className="flex flex-col gap-4 lg:col-span-4 lg:pt-6">
           <h3 className="font-bold text-2xl tracking-tight md:text-3xl">
-            A report you can check
+            How do I know it isn't a copy?
           </h3>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            The audit uses no model. It compares the rebuild with what the study
-            saw and writes every result into the provenance report. A failed
-            check stops the run before you sign.
+            The agent that writes the code never sees the original. Then an
+            audit with no AI compares the rebuild with everything that was
+            studied: code, text, images and names. Too close, and the run stops.
+          </p>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            Every result goes into a report you read and sign. It is strong
+            evidence, not a guarantee.{" "}
+            <a
+              href={`${app.docsUrl}/audit-and-provenance#how-do-i-know-it-isnt-a-copy`}
+              className="text-foreground underline underline-offset-4"
+            >
+              See what it can and can't prove
+            </a>
           </p>
         </div>
         <AuditExcerpt className="min-w-0 lg:col-span-8" />
